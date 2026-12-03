@@ -1,0 +1,21 @@
+/* Full-screen night scene; everything is drawn on one canvas */
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#010207;overflow:hidden;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#fff}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+/* Welcome screen (only when there is no photo) */
+#welcome{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#welcome h1{margin:0;font-weight:600;font-size:clamp(26px,5vw,44px);text-shadow:0 2px 20px #000}
+#welcome p{margin:0;max-width:420px;opacity:.8;line-height:1.4}
+#welcome input{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,18,.5);color:#fff;text-align:center;font-size:16px}
+.pill{background:#fff;color:#000;border-radius:999px;padding:12px 26px;font-weight:600;cursor:pointer}
+#welcome small{opacity:.6}
+
+/* Bottom control bar: glass pill that fades when idle */
+#bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:10px;padding:8px;
+  background:rgba(10,10,18,.45);border:1px solid rgba(255,255,255,.1);border-radius:999px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .5s;pointer-events:none}
+#bar.show{opacity:1;pointer-events:auto}
+#bar button{width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.08);cursor:pointer;display:grid;place-items:center;padding:0}
+#bar button:hover{background:rgba(255,255,255,.2)}
+#bar svg{width:21px;height:21px;fill:#fff}
